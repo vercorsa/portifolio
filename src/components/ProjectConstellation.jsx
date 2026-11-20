@@ -297,15 +297,18 @@ export default function ProjectConstellation({ projects, lang, labels, email }) 
     const onSkip = () => release('down');
     window.addEventListener('projects-skip', onSkip);
     // Links da navegação (#sobre, #contactos…) também libertam o bloqueio.
+    // Também suspendem o bloqueio durante o percurso, para não ficar preso ao atravessar os Projetos.
     const onAnchor = (event) => {
-      if (!st.locked || !event.target.closest?.('a[href^="#"]')) return;
-      st.locked = false;
+      if (!event.target.closest?.('a[href^="#"]')) return;
       st.releasing = true;
-      setLocked(false);
-      startScroll();
+      if (st.locked) {
+        st.locked = false;
+        setLocked(false);
+        startScroll();
+      }
       setTimeout(() => {
         st.releasing = false;
-      }, 1800);
+      }, 2200);
     };
     document.addEventListener('click', onAnchor, true);
 

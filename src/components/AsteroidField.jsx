@@ -4,26 +4,11 @@ import { skills } from '../data/skills';
 import { skillUsage, extraUsageNames } from '../data/skillUsage';
 import { projects } from '../data/projects';
 import { prefersReducedMotion } from '../lib/scenes';
+import { asteroidTexture } from '../lib/asteroidTexture';
 import CloseIcon from './icons/CloseIcon';
 
 const text = (value, lang) => (typeof value === 'string' ? value : value[lang]);
 const ZOOM = 2.4;
-
-// Forma irregular de um asteroide (sempre igual para a mesma semente).
-function rockShape(seed) {
-  let s = seed * 9973 + 17;
-  const random = () => {
-    s = (s * 9301 + 49297) % 233280;
-    return s / 233280;
-  };
-  const points = Array.from({ length: 12 }, (_, i) => {
-    const a = (i / 12) * Math.PI * 2;
-    const r = 50 * (0.74 + random() * 0.26);
-    return `${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`;
-  });
-  const craters = Array.from({ length: 3 }, () => ({ x: (random() - 0.5) * 50, y: (random() - 0.5) * 50, r: 5 + random() * 8 }));
-  return { points: points.join(' '), craters };
-}
 
 export default function AsteroidField({ lang, t }) {
   const items = useMemo(() => skills.flatMap((group) => group.items.map((item) => {
@@ -35,7 +20,7 @@ export default function AsteroidField({ lang, t }) {
       level: item.level ? text(item.level, lang) : null,
       uses: skillUsage[key] ?? [],
     };
-  })).map((item, index) => ({ ...item, index, shape: rockShape(index + 1) })), [lang]);
+  })).map((item, index) => ({ ...item, index })), [lang]);
 
   const stageRef = useRef(null);
   const layerRef = useRef(null);
@@ -47,6 +32,16 @@ export default function AsteroidField({ lang, t }) {
   const returnFocus = useRef(null);
   const headingRef = useRef(null);
   const [selected, setSelected] = useState(null);
+  const rocks = useRef([]);
+  const [textures, setTextures] = useState([]);
+
+  // Texturas geradas uma vez, depois da primeira pintura (para não atrasar a abertura da página).
+  useEffect(() => {
+    const count = items.length;
+    const run = () => setTextures(Array.from({ length: count }, (_, i) => asteroidTexture(i + 1)));
+    const id = window.requestIdleCallback ? window.requestIdleCallback(run, { timeout: 1500 }) : window.setTimeout(run, 300);
+    return () => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : window.clearTimeout(id));
+  }, [items.length]);
 
   // Posições iniciais numa grelha com variação, e velocidades da "tempestade" (todas para a direita e para baixo).
   const layout = useCallback(() => {
@@ -61,7 +56,7 @@ export default function AsteroidField({ lang, t }) {
       const row = Math.floor(i / cols);
       const jitter = (n) => (((i * 7919 + n * 104729) % 1000) / 1000 - 0.5);
       // Nunca abaixo de 44 px: é a área mínima confortável para tocar com o dedo.
-      const size = Math.max(44, (34 + item.uses.length * 9) * k);
+      const size = Math.max(44, (42 + item.uses.length * 12) * k);
       return {
         x: ((col + 0.5 + jitter(1) * 0.5) / cols) * w,
         y: ((row + 0.5 + jitter(2) * 0.45) / rows) * h,
@@ -74,7 +69,11 @@ export default function AsteroidField({ lang, t }) {
     });
     // O tamanho de cada botão depende da largura do palco: aplica-se aqui, fora do render.
     bodies.current.forEach((b, i) => {
-      if (nodes.current[i]) nodes.current[i].style.width = `${b.size}px`;
+      const node = nodes.current[i];
+      if (node) {
+        node.style.width = `${b.size}px`;
+        node.style.setProperty('--rock', `${b.size}px`);
+      }
     });
   }, [items]);
 
@@ -129,7 +128,7 @@ export default function AsteroidField({ lang, t }) {
         }
         const node = nodes.current[i];
         if (node) node.style.transform = `translate3d(${b.x - b.size / 2}px, ${b.y - b.size / 2}px, 0)`;
-        const rock = node?.firstChild;
+        const rock = rocks.current[i];
         if (rock) rock.style.transform = `rotate(${b.rot}deg)`;
       });
       frame = requestAnimationFrame(tick);
@@ -230,30 +229,37 @@ export default function AsteroidField({ lang, t }) {
                   aria-controls="asteroid-panel"
                   className={`group absolute left-0 top-0 flex flex-col items-center transition-opacity duration-500 ${dimmed ? 'opacity-20' : 'opacity-100'}`}
                 >
-                  <svg
-                    viewBox="-60 -60 120 120"
-                    className="w-full overflow-visible transition-[filter] duration-300 group-hover:drop-shadow-[0_0_14px_#ff8a2a] group-focus-visible:drop-shadow-[0_0_14px_#ffd29a]"
+                  {/* Cauda: rasto de poeira no sentido contrário ao movimento da tempestade. */}
+                  <span
                     aria-hidden="true"
-                  >
-                    <polygon
-                      points={item.shape.points}
-                      fill="url(#rock-fill)"
-                      stroke="url(#rock-rim)"
-                      strokeWidth="3"
+                    className="pointer-events-none absolute right-1/2 top-[calc(var(--rock)/2)] h-[calc(var(--rock)*0.42)] w-[calc(var(--rock)*2.6)] origin-right -translate-y-1/2 rotate-[21deg] rounded-full bg-[linear-gradient(90deg,transparent,rgba(255,138,42,0.08)_35%,rgba(255,200,140,0.5))] blur-[5px] transition-opacity duration-500 group-hover:opacity-100 motion-reduce:hidden"
+                  />
+                  <span className="relative block aspect-square w-full">
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -inset-[18%] rounded-full bg-[radial-gradient(circle,rgba(255,138,42,0.35),transparent_65%)] transition-opacity duration-300 ${isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`}
                     />
-                    {item.shape.craters.map((c) => (
-                      <circle
-                        key={`${c.x}-${c.y}`}
-                        cx={c.x}
-                        cy={c.y}
-                        r={c.r}
-                        fill="#0000004d"
-                        stroke="#ffffff1a"
-                        strokeWidth="1.5"
+                    {textures[i] ? (
+                      <img
+                        ref={(el) => {
+                          rocks.current[i] = el;
+                        }}
+                        src={textures[i]}
+                        alt=""
+                        draggable="false"
+                        className="relative block size-full select-none drop-shadow-[0_6px_10px_rgba(0,0,0,0.6)]"
                       />
-                    ))}
-                  </svg>
-                  <span className="label mt-1 w-[92px] text-center !leading-tight !text-[10px] !text-foreground/85 group-hover:!text-flare sm:w-[120px] sm:!text-[11px]">
+                    ) : (
+                      <span className="relative block size-full rounded-full bg-[radial-gradient(circle_at_35%_30%,#6a5559,#241619_70%)]" />
+                    )}
+                    {isSelected && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute -inset-[14%] animate-[spin_12s_linear_infinite] rounded-full border border-dashed border-flare/70"
+                      />
+                    )}
+                  </span>
+                  <span className="label mt-1.5 w-max max-w-[96px] rounded-full bg-black/45 px-2 py-0.5 text-center !leading-tight !text-[10px] !text-foreground/90 backdrop-blur-sm transition-colors group-hover:!text-flare sm:max-w-[132px] sm:!text-[11px]">
                     {item.name}
                   </span>
                 </button>
@@ -262,51 +268,6 @@ export default function AsteroidField({ lang, t }) {
           })}
         </ul>
       </div>
-
-      <svg
-        width="0"
-        height="0"
-        aria-hidden="true"
-        className="absolute"
-      >
-        <defs>
-          <radialGradient
-            id="rock-fill"
-            cx="35%"
-            cy="30%"
-            r="80%"
-          >
-            <stop
-              offset="0"
-              stopColor="#8a7378"
-            />
-            <stop
-              offset="0.55"
-              stopColor="#4a3740"
-            />
-            <stop
-              offset="1"
-              stopColor="#1d1218"
-            />
-          </radialGradient>
-          <linearGradient
-            id="rock-rim"
-            x1="1"
-            y1="1"
-            x2="0"
-            y2="0"
-          >
-            <stop
-              offset="0"
-              stopColor="#ff8a2a"
-            />
-            <stop
-              offset="0.5"
-              stopColor="#ff8a2a00"
-            />
-          </linearGradient>
-        </defs>
-      </svg>
 
       <AnimatePresence>
         {current && (
@@ -335,7 +296,7 @@ export default function AsteroidField({ lang, t }) {
               id="asteroid-title"
               ref={headingRef}
               tabIndex={-1}
-              className="mt-2 font-display text-[clamp(28px,3vw,40px)] font-extrabold leading-tight tracking-[-0.02em] outline-none"
+              className="mt-2 font-display text-[clamp(28px,3vw,40px)] font-extrabold leading-tight tracking-[-0.02em] outline-none focus-visible:outline-none"
             >
               {current.name}
               {current.level && <small className="ml-2 align-middle font-mono text-xs font-medium text-muted">{current.level}</small>}
