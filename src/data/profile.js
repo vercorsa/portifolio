@@ -7,7 +7,7 @@ export const profile = {
   linkedinLabel: 'linkedin.com/in/joao-vercosa-dev',
   github: 'https://github.com/vercorsa',
   githubLabel: 'github.com/vercorsa',
-  // Retrato do "Sobre mim" (foto do telemóvel, rodada e recortada em 4:5, 900×1125).
+  // Retrato do "Sobre mim" (foto enviada pelo João a 20/11, recortada em 4:5, 900×1125).
   portrait: '/joao-retrato.jpg',
   pt: {
     title: 'Programador Júnior · Mobile & Full-Stack',

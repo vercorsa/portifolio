@@ -9,6 +9,8 @@ import CloseIcon from './icons/CloseIcon';
 
 const text = (value, lang) => (typeof value === 'string' ? value : value[lang]);
 const ZOOM = 2.4;
+// Velocidades da tempestade; o botão no canto inferior direito avança para a seguinte a cada clique.
+const SPEEDS = [1, 2, 4, 6, 8];
 
 export default function AsteroidField({ lang, t }) {
   const items = useMemo(() => skills.flatMap((group) => group.items.map((item) => {
@@ -32,6 +34,8 @@ export default function AsteroidField({ lang, t }) {
   const returnFocus = useRef(null);
   const headingRef = useRef(null);
   const [selected, setSelected] = useState(null);
+  const [speedIndex, setSpeedIndex] = useState(0);
+  const speed = useRef(1);
   const rocks = useRef([]);
   const [textures, setTextures] = useState([]);
 
@@ -98,7 +102,8 @@ export default function AsteroidField({ lang, t }) {
     let last = performance.now();
     let frame = 0;
     const tick = (now) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
+      // A velocidade escolhida multiplica o tempo de cada frame (asteroides, rotação e poeira).
+      const dt = Math.min(0.05, (now - last) / 1000) * speed.current;
       last = now;
       const w = stage.clientWidth;
       const h = stage.clientHeight;
@@ -268,6 +273,35 @@ export default function AsteroidField({ lang, t }) {
           })}
         </ul>
       </div>
+
+      {/* Controlo de velocidade: cada clique passa para a velocidade seguinte (1× → 8×, depois volta a 1×). */}
+      <button
+        type="button"
+        onClick={() => {
+          const next = (speedIndex + 1) % SPEEDS.length;
+          speed.current = SPEEDS[next];
+          setSpeedIndex(next);
+        }}
+        aria-label={`${t.skillSpeed}: ${SPEEDS[speedIndex]}×. ${t.skillSpeedNext}`}
+        className={`glass absolute bottom-4 right-4 z-20 flex min-h-11 items-center gap-3 rounded-full border border-border py-1.5 pl-4 pr-1.5 transition-opacity motion-reduce:hidden sm:bottom-6 sm:right-8 ${selected !== null ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+      >
+        <span className="label">{t.skillSpeed}</span>
+        <span
+          aria-hidden="true"
+          className="flex items-end gap-[3px]"
+        >
+          {SPEEDS.map((value, i) => (
+            <span
+              key={value}
+              className={`w-[3px] rounded-full transition-colors duration-300 ${i <= speedIndex ? 'bg-flare' : 'bg-white/20'}`}
+              style={{ height: `${6 + i * 3}px` }}
+            />
+          ))}
+        </span>
+        <span className="flex size-9 items-center justify-center rounded-full bg-foreground font-mono text-[13px] font-medium tabular-nums text-background">
+          {SPEEDS[speedIndex]}×
+        </span>
+      </button>
 
       <AnimatePresence>
         {current && (
