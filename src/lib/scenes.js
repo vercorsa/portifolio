@@ -44,17 +44,22 @@ function computeState(p) {
   }
 }
 
+// Progresso de cada cena (0–1). Os componentes com cenas próprias (ex.: constelação de projetos)
+// atualizam o seu valor com reportProgress().
+const progress = { hero: 0, about: 0, projects: 0, contact: 0 };
+
+export function reportProgress(key, value) {
+  progress[key] = value;
+  computeState(progress);
+}
+
 export function setupScenes() {
   if (prefersReducedMotion()) {
     Object.assign(S, { cx: 0.82, cy: 0.86, r: 0.3, flash: 0, dim: 0.75 });
     return () => {};
   }
 
-  const progress = { hero: 0, about: 0, projects: 0, contact: 0 };
-  const follow = (key) => (self) => {
-    progress[key] = self.progress;
-    computeState(progress);
-  };
+  const follow = (key) => (self) => reportProgress(key, self.progress);
 
   const ctx = gsap.context(() => {
     const chars = gsap.utils.toArray('[data-char]');
@@ -84,32 +89,7 @@ export function setupScenes() {
       gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
     });
 
-    const track = document.querySelector('#projects-track');
-    const counter = document.querySelector('#projects-count');
-    const total = track ? track.children.length : 0;
-    const distance = () => (track ? Math.max(0, track.scrollWidth - window.innerWidth) : 0);
-    if (track) {
-      gsap.to(track, {
-        x: () => -distance(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#projects',
-          start: 'top top',
-          end: () => `+=${distance() + window.innerHeight * 0.3}`,
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            progress.projects = self.progress;
-            computeState(progress);
-            if (counter) {
-              const index = Math.min(total - 1, Math.floor(self.progress * total)) + 1;
-              counter.textContent = `${String(index).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-            }
-          },
-        },
-      });
-    }
+    // A secção de projetos (constelação) gere o seu próprio ScrollTrigger em ProjectConstellation.jsx.
 
     ScrollTrigger.create({ trigger: '#contact', start: 'top bottom', end: 'center center', onUpdate: follow('contact') });
     gsap.from('[data-contact-title]', { scale: 0.85, opacity: 0, filter: 'blur(10px)', duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#contact', start: 'top 55%' } });

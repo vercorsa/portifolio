@@ -56,9 +56,9 @@ export default function About() {
           <img
             src={profile.photo}
             alt={profile.name}
-            width="112"
-            height="112"
-            className="mb-6 size-24 rounded-full border border-ember/60 object-cover grayscale-[30%]"
+            width="160"
+            height="160"
+            className="mb-7 size-36 rounded-full border-2 border-ember/70 object-cover shadow-[0_0_60px_-10px_var(--ember)] sm:size-40"
           />
         )}
         {profile[lang].about.map((paragraph) => (

@@ -3,10 +3,9 @@ import { projects } from '../data/projects';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 import SectionHeader from '../components/SectionHeader';
-import ProjectCard from '../components/ProjectCard';
+import ProjectConstellation from '../components/ProjectConstellation';
 
-// Pista horizontal: a secção fica fixa e os cartões passam enquanto se desliza (scenes.js).
-// Com movimento reduzido, a pista passa a deslizar com o dedo / barra horizontal.
+// Uma só constelação: cada projeto é uma estrela e o scroll percorre o caminho de estrela em estrela.
 export default function Projects() {
   const { lang } = useLanguage();
   const t = ui[lang];
@@ -16,51 +15,29 @@ export default function Projects() {
     detailsHide: t.projectDetailsHide,
     imageAlt: t.projectImageAlt,
     tech: t.techLabel,
+    constellation: t.projectsConstellation,
   };
-  const total = projects.length;
 
   return (
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="relative flex min-h-svh flex-col justify-center overflow-hidden py-10"
+      className="relative flex h-svh flex-col overflow-hidden pt-20"
     >
-      <div className="mb-[4vh] flex items-end justify-between gap-4 px-5 sm:px-8">
+      <div className="flex items-end justify-between gap-4 px-5 pb-2 sm:px-8">
         <SectionHeader
           id="projects-title"
           eyebrow={t.sections.projects.eyebrow}
           title={t.sections.projects.title}
         />
-        <span
-          id="projects-count"
-          className="font-mono text-[13px] tabular-nums text-muted"
-          aria-hidden="true"
-        >
-          01 / {String(total).padStart(2, '0')}
-        </span>
+        <p className="label hidden max-w-[28ch] text-right md:block">{t.projectsHint}</p>
       </div>
-      <div className="motion-reduce:overflow-x-auto">
-        <ul
-          id="projects-track"
-          className="flex w-max gap-[3vw] pl-5 pr-[12vw] will-change-transform sm:pl-8"
-        >
-          {projects.map((project, index) => (
-            <li
-              key={project.id}
-              className="flex"
-            >
-              <ProjectCard
-                project={project}
-                index={index}
-                total={total}
-                lang={lang}
-                labels={labels}
-                email={profile.email}
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ProjectConstellation
+        projects={projects}
+        lang={lang}
+        labels={labels}
+        email={profile.email}
+      />
     </section>
   );
 }

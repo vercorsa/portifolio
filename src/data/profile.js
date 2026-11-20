@@ -20,10 +20,14 @@ export const profile = {
       { text: 'React e Node.js', highlight: true },
       { text: '.' },
     ],
+    // "Sobre mim" do site (não é o texto do LinkedIn). Fonte: cv_base.json + perfil.md.
+    // Regras: estágio da 360 no passado e em 1–2 frases, sem estado do projeto; mobile = Flutter e Kotlin.
     about: [
-      'Sou programador júnior em Braga e procuro a primeira função em mobile (Flutter e Kotlin) ou em web full-stack (React e Node.js), em Braga, no Porto ou em remoto.',
-      'Tenho formação em Desenvolvimento de Aplicações Móveis (CTeSP na UPCA, antigo IPCA), com forte componente prática: desenvolvi várias apps Flutter ligadas a APIs REST próprias em Node.js. Num estágio curricular na 360 Comunicação Integrada, trabalhei com React, Node.js e PostgreSQL.',
-      'Antes da programação fiz o curso profissional de Multimédia no Colégio ALFACOOP, onde ganhei bases de design e audiovisuais. Estou a frequentar o curso de Data Analyst no CESAE Digital. Falo português (nativo) e inglês (C1).',
+      'Sou o João, programador júnior em Braga. Gosto de construir as duas pontas de um produto: a app que as pessoas usam e a API que a alimenta. É por isso que me divido entre o mobile, com Flutter e Kotlin, e a web full-stack, com React e Node.js.',
+      'Estou a concluir o CTeSP em Desenvolvimento de Aplicações Móveis na UPCA (antigo IPCA), um curso muito prático, com Flutter, Kotlin (Android), tecnologias web e integração de APIs REST. Foi aí que desenvolvi apps como o Sistema de Gestão de Eventos e a Gestão de Aluguer de Automóveis, sempre ligadas a APIs REST próprias em Node.js, com a base de dados e a autenticação do meu lado.',
+      'Num estágio curricular na 360 Comunicação Integrada trabalhei com React, Node.js e PostgreSQL, incluindo um chat com RAG sobre uma API de IA (xAI), APIs REST com autenticação JWT e testes automáticos com Playwright.',
+      'Antes da programação fiz o curso profissional de Multimédia no Colégio ALFACOOP, de onde trouxe o olho para o design: ainda hoje gosto de pegar num design do Figma e transformá-lo numa interface a sério, como no PetCare. Neste momento estou também a fazer o curso de Data Analyst no CESAE Digital, para aprofundar a parte dos dados.',
+      'Falo português (nativo) e inglês (C1). Procuro a primeira função em mobile (Flutter e Kotlin) ou em web full-stack (React e Node.js), em Braga, no Porto ou em remoto.',
     ],
   },
   en: {
@@ -36,9 +40,11 @@ export const profile = {
       { text: '.' },
     ],
     about: [
-      'I am a junior developer based in Braga, looking for my first role in mobile (Flutter and Kotlin) or full-stack web (React and Node.js), in Braga, Porto or remote.',
-      'I studied Mobile Application Development (CTeSP at UPCA, formerly IPCA), with a strong hands-on focus: I built several Flutter apps backed by my own Node.js REST APIs. During a curricular internship at 360 Comunicação Integrada, I worked with React, Node.js and PostgreSQL.',
-      'Before programming, I took a vocational course in Multimedia at Colégio ALFACOOP, where I picked up design and audiovisual skills. I am currently attending the Data Analyst programme at CESAE Digital. I speak Portuguese (native) and English (C1).',
+      'I’m João, a junior developer based in Braga. I like building both ends of a product: the app people use and the API behind it. That’s why I split my time between mobile, with Flutter and Kotlin, and full-stack web, with React and Node.js.',
+      'I’m finishing a CTeSP in Mobile Application Development at UPCA (formerly IPCA), a very hands-on programme covering Flutter, Kotlin (Android), web technologies and REST API integration. There I built apps such as the Event Management System and the Car Rental Management System, always backed by my own Node.js REST APIs, with the database and authentication on my side.',
+      'During a curricular internship at 360 Comunicação Integrada I worked with React, Node.js and PostgreSQL, including a RAG chat on top of an AI API (xAI), REST APIs with JWT authentication and automated tests with Playwright.',
+      'Before programming I took a vocational course in Multimedia at Colégio ALFACOOP, which gave me an eye for design: I still enjoy taking a Figma design and turning it into a real interface, as in PetCare. I’m also attending the Data Analyst programme at CESAE Digital to go deeper into data.',
+      'I speak Portuguese (native) and English (C1). I’m looking for my first role in mobile (Flutter and Kotlin) or full-stack web (React and Node.js), in Braga, Porto or remote.',
     ],
   },
 };

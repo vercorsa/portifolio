@@ -5,7 +5,9 @@ import { ui } from '../data/ui';
 // Divide o nome em letras para a animação de desintegração (scenes.js usa [data-char]).
 function SplitLine({ text }) {
   return (
-    <span className="block overflow-hidden whitespace-nowrap pb-[0.06em]">
+    // O padding de cima dá espaço ao til e aos acentos (o overflow escondido cortava-os);
+    // a margem negativa compensa para as linhas não se afastarem.
+    <span className="-mt-[0.18em] block overflow-hidden whitespace-nowrap pb-[0.06em] pt-[0.18em]">
       {text.split('').map((char, index) => (
         <span
           // A ordem das letras é fixa, por isso o índice serve de chave.

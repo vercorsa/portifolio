@@ -10,7 +10,7 @@ function buildGmailLink(to, subject, body) {
   return `https://mail.google.com/mail/?${params.toString()}`;
 }
 
-export default function ProjectCard({ project, index, total, lang, labels, email }) {
+export default function ProjectCard({ project, index, total, lang, labels, email, className = '' }) {
   const content = project[lang];
   const request = labels.request;
   const [isOpen, setIsOpen] = useState(false);
@@ -18,7 +18,7 @@ export default function ProjectCard({ project, index, total, lang, labels, email
   const number = `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
 
   return (
-    <article className="glass relative flex min-h-[52vh] w-[min(82vw,520px)] flex-none flex-col gap-4 overflow-hidden border border-border p-6 sm:p-7">
+    <article className={`glass relative flex flex-col gap-4 border border-border p-6 sm:p-7 ${className}`}>
       {project.image && (
         <img
           src={project.image}
@@ -34,7 +34,7 @@ export default function ProjectCard({ project, index, total, lang, labels, email
         <span className="label text-right">{content.status ?? content.context}</span>
       </div>
 
-      <h3 className="mt-auto font-display text-[clamp(22px,3vw,40px)] font-extrabold leading-tight tracking-[-0.02em]">{content.name}</h3>
+      <h3 className="font-display text-[clamp(22px,3vw,40px)] font-extrabold leading-tight tracking-[-0.02em]">{content.name}</h3>
       <p className="m-0 text-[#e2d0cb]">{content.description}</p>
 
       {content.details && (
