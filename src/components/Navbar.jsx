@@ -4,7 +4,6 @@ import { Button } from '@heroui/react';
 import useLanguage from '../hooks/useLanguage';
 import { ui, sectionIds } from '../data/ui';
 import { profile } from '../data/profile';
-import ThemeToggle from './ThemeToggle';
 import LanguageToggle from './LanguageToggle';
 import MenuIcon from './icons/MenuIcon';
 import CloseIcon from './icons/CloseIcon';
@@ -36,29 +35,27 @@ export default function Navbar() {
   }, [isOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50">
+      {/* mix-blend-difference: o texto inverte sobre o clarão e continua legível. */}
       <nav
         aria-label={t.mainNav}
-        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+        className="flex h-16 w-full items-center justify-between gap-4 px-5 text-white mix-blend-difference sm:px-8"
       >
         <a
           href="#top"
-          className="flex min-h-11 min-w-11 items-center gap-2 rounded-md text-lg font-bold tracking-tight"
+          className="flex min-h-11 min-w-11 items-center font-display text-lg font-extrabold tracking-wide"
           onClick={() => setIsOpen(false)}
         >
-          <span aria-hidden="true">
-            J<span className="text-accent">F</span>
-          </span>
-          <span className="hidden whitespace-nowrap text-base font-semibold sm:inline">{profile.name}</span>
-          <span className="sr-only sm:hidden">{profile.name}</span>
+          <span aria-hidden="true">JF</span>
+          <span className="sr-only">{profile.name}</span>
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-6 lg:flex">
           {sectionIds.map((id) => (
             <li key={id}>
               <a
                 href={`#${id}`}
-                className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted transition-colors hover:text-foreground"
+                className="label flex min-h-11 items-center !text-white/80 transition-colors hover:!text-white"
               >
                 {t.nav[id]}
               </a>
@@ -68,7 +65,6 @@ export default function Navbar() {
 
         <div className="flex items-center gap-1">
           <LanguageToggle />
-          <ThemeToggle />
           <Button
             isIconOnly
             variant="ghost"
@@ -76,7 +72,7 @@ export default function Navbar() {
             aria-label={isOpen ? t.menuClose : t.menuOpen}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
-            className="size-11 lg:hidden"
+            className="size-11 text-white lg:hidden"
           >
             {isOpen ? <CloseIcon /> : <MenuIcon />}
           </Button>
@@ -91,15 +87,15 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="overflow-hidden border-t border-border lg:hidden"
+            className="glass overflow-hidden border-y border-border lg:hidden"
           >
-            <ul className="flex flex-col px-4 py-2">
+            <ul className="flex flex-col px-5 py-2">
               {sectionIds.map((id) => (
                 <li key={id}>
                   <a
                     href={`#${id}`}
                     onClick={() => setIsOpen(false)}
-                    className="flex min-h-12 items-center rounded-md px-2 text-base font-medium text-foreground transition-colors hover:text-accent"
+                    className="flex min-h-12 items-center font-display text-xl font-bold text-foreground transition-colors hover:text-accent"
                   >
                     {t.nav[id]}
                   </a>

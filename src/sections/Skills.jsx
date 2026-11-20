@@ -1,61 +1,51 @@
-import { Card, Chip } from '@heroui/react';
 import useLanguage from '../hooks/useLanguage';
 import { skills } from '../data/skills';
 import { ui } from '../data/ui';
-import Section from '../components/Section';
+import SectionHeader from '../components/SectionHeader';
 
-// Alguns nomes são iguais nas duas línguas (string); outros têm tradução ({ pt, en }).
-function translate(value, lang) {
-  return typeof value === 'string' ? value : value[lang];
-}
+// Os nomes podem ser texto simples ou { pt, en }.
+const text = (value, lang) => (typeof value === 'string' ? value : value[lang]);
 
 export default function Skills() {
   const { lang } = useLanguage();
-  const t = ui[lang].sections.skills;
+  const t = ui[lang];
 
   return (
-    <Section
+    <section
       id="skills"
-      eyebrow={t.eyebrow}
-      title={t.title}
+      aria-labelledby="skills-title"
+      className="relative px-5 py-[18vh] sm:px-8"
     >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <SectionHeader
+        id="skills-title"
+        eyebrow={t.sections.skills.eyebrow}
+        title={t.sections.skills.title}
+        className="mb-[6vh]"
+      />
+      <div className="border-b border-border">
         {skills.map((group) => (
-          <Card
+          <div
             key={group.id}
-            className="border border-border"
+            data-reveal
+            className="grid grid-cols-1 items-baseline gap-2 border-t border-border py-5 sm:grid-cols-[160px_1fr] sm:gap-5"
           >
-            <Card.Header>
-              <Card.Title className="text-lg font-semibold">{group[lang]}</Card.Title>
-            </Card.Header>
-            <Card.Content>
-              <ul
-                aria-label={group[lang]}
-                className="flex flex-wrap gap-2"
-              >
-                {group.items.map((item) => {
-                  const name = translate(item.name, lang);
-                  return (
-                    <li key={name}>
-                      <Chip
-                        variant="soft"
-                        color="default"
-                      >
-                        <Chip.Label>
-                          {name}
-                          {item.level && (
-                            <span className="text-muted"> · {translate(item.level, lang)}</span>
-                          )}
-                        </Chip.Label>
-                      </Chip>
-                    </li>
-                  );
-                })}
-              </ul>
-            </Card.Content>
-          </Card>
+            <h3 className="label m-0">{group[lang]}</h3>
+            <ul className="flex flex-wrap gap-x-7 gap-y-1 font-display text-[clamp(22px,3vw,38px)] font-bold leading-tight tracking-[-0.015em]">
+              {group.items.map((item) => (
+                <li
+                  key={text(item.name, lang)}
+                  className="transition-colors hover:text-flare"
+                >
+                  {text(item.name, lang)}
+                  {item.level && (
+                    <small className="ml-1.5 align-super font-mono text-[11px] font-medium tracking-[0.08em] text-muted">{text(item.level, lang)}</small>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
-    </Section>
+    </section>
   );
 }

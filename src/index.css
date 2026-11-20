@@ -1,107 +1,119 @@
-/* Os estilos do HeroUI v3 já importam o Tailwind CSS v4. */
-@import "@heroui/react/styles";
+@import '@heroui/react/styles';
 
-/* Variante dark: do Tailwind ligada à classe .dark no <html>
-   (a HeroUI só troca as variáveis; esta variante cobre o resto). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Paleta do portfólio por cima dos tokens do HeroUI v3.
-   Os componentes usam só estes tokens; não há hex espalhados pela UI.
-   Estes blocos não têm layer, por isso ganham ao @layer base do HeroUI. */
-/* Tema claro: azul-noite e coral. O coral é o mais escuro (#D62F3D) para dar
-   AA sobre o fundo claro (4,5:1 no fundo, 4,9:1 nos cartões). */
-:root,
-.light {
-  --background: #F5F7FB;
-  --foreground: #0B1220;
-  --surface: #FFFFFF;
-  --surface-foreground: #0B1220;
-  --surface-secondary: #EDF1F7;
-  --surface-secondary-foreground: #0B1220;
-  --overlay: #FFFFFF;
-  --overlay-foreground: #0B1220;
-  --border: #DCE3EE;
-  --separator: #DCE3EE;
-  --muted: #475569;
-  --default: #EAEFF6;
-  --default-foreground: #0B1220;
-  --accent: #D62F3D;
-  --accent-foreground: #FFFFFF;
-  --accent-hover: #B82431;
-  --focus: #D62F3D;
-  --link: #D62F3D;
-
-  /* Botão principal: no tema claro coincide com o accent. */
-  --cta: #D62F3D;
-  --cta-foreground: #FFFFFF;
-  --cta-hover: #B82431;
-
-  /* Superfície de destaque (rodapé) em azul-noite. */
-  --band: #16213A;
-  --band-foreground: #F8FAFC;
-  --band-accent: #FF4D5A;
-  --band-border: #16213A;
-}
-
-.dark {
-  --background: #0F1115;
-  --foreground: #F5F5F7;
-  --surface: #1A1D24;
-  --surface-foreground: #F5F5F7;
-  --surface-secondary: #20242C;
-  --surface-secondary-foreground: #F5F5F7;
-  --overlay: #1A1D24;
-  --overlay-foreground: #F5F5F7;
-  --border: #2A2F3A;
-  --separator: #2A2F3A;
-  --muted: #A1A1AA;
-  --default: #232730;
-  --default-foreground: #F5F5F7;
-  --accent: #E63946;
-  --accent-foreground: #FFFFFF;
-  --accent-hover: #FF5A66;
-  --focus: #E63946;
-  --link: #E63946;
-
-  /* O fundo do botão é um vermelho mais fechado que o accent, para o texto
-     branco passar AA. O hover escurece em vez de clarear pela mesma razão
-     (branco sobre #FF5A66 fica abaixo de 4,5:1). */
-  --cta: #D62839;
-  --cta-foreground: #FFFFFF;
-  --cta-hover: #B02030;
-}
-
-/* No escuro o rodapé continua no fundo base, só com a linha de separação. */
-.dark {
-  --band: #0F1115;
-  --band-foreground: #A1A1AA;
-  --band-accent: #E63946;
-  --band-border: #2A2F3A;
+/* Tema Supernova (só escuro): espaço violeta, brasa laranja e clarão.
+   Os componentes HeroUI usam estes tokens; as cores da explosão vivem no shader (src/lib/supernova.js). */
+@layer base {
+  :root,
+  .dark {
+    color-scheme: dark;
+    --background: #050208;
+    --foreground: #f6eee9;
+    --surface: #0b060d;
+    --surface-secondary: #140a16;
+    --overlay: #0b060d;
+    --border: #ffffff1f;
+    --separator: #ffffff1f;
+    --muted: #b8a8b4;
+    --default: #1a0f1c;
+    --default-foreground: #f6eee9;
+    --accent: #ffb36b;
+    --accent-foreground: #1a0520;
+    --accent-hover: #ffd29a;
+    --focus: #ffd29a;
+    --link: #ffb36b;
+    --ember: #ff8a2a;
+    --flare: #ffd29a;
+  }
 }
 
 @theme inline {
-  --color-band: var(--band);
-  --color-band-foreground: var(--band-foreground);
-  --color-band-accent: var(--band-accent);
-  --color-band-border: var(--band-border);
-  --color-cta: var(--cta);
-  --color-cta-foreground: var(--cta-foreground);
-  --color-cta-hover: var(--cta-hover);
+  --color-ember: var(--ember);
+  --color-flare: var(--flare);
+  --font-display: 'Syne', 'Arial Black', sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
-/* Botão principal do HeroUI com as cores do CTA. Fica no layer components
-   (depois do HeroUI) para as classes utilitárias continuarem a ganhar. */
 @layer components {
   .button--primary {
-    --button-bg: var(--cta);
-    --button-bg-hover: var(--cta-hover);
-    --button-bg-pressed: var(--cta-hover);
-    --button-fg: var(--cta-foreground);
+    --button-bg: var(--foreground);
+    --button-bg-hover: var(--flare);
+    --button-fg: var(--background);
   }
 }
 
 html {
-  -webkit-text-size-adjust: 100%;
+  background: var(--background);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Rótulos em mono, maiúsculas e espaçados. */
+.label {
+  font: 500 11px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Canvas da supernova e grão de filme por cima. */
+.supernova-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+}
+
+.no-webgl .supernova-canvas {
+  background: radial-gradient(60% 60% at 82% 88%, #fff3d6 0, #ff8a2a 12%, #b0204a 30%, #2a0830 55%, #050208 80%);
+}
+
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.scroll-cue-line {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(var(--foreground), transparent);
+  transform-origin: top;
+  animation: cue 2.2s ease-in-out infinite;
+}
+
+@keyframes cue {
+  0% { transform: scaleY(0); }
+  50% { transform: scaleY(1); }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* Painéis translúcidos sobre o espaço. */
+.glass {
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -110,20 +122,8 @@ html {
   }
 }
 
-body {
-  margin: 0;
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* A navbar é fixa: as âncoras param abaixo dela. */
-section[id] {
-  scroll-margin-top: 4.5rem;
-}
-
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-line {
+    animation: none;
+  }
 }

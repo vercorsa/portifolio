@@ -9,7 +9,7 @@ export default function LanguageToggle() {
     <Button
       variant="ghost"
       onPress={toggleLanguage}
-      className="h-11 min-w-11 px-3 text-sm font-semibold text-muted hover:text-foreground"
+      className="label h-11 min-w-11 px-3 !text-white"
     >
       {/* Mostra a língua para onde se muda, como nos seletores habituais.
           O texto visível faz parte do nome acessível (WCAG 2.5.3). */}
