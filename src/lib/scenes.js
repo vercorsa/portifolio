@@ -89,6 +89,13 @@ export function setupScenes() {
         .from(head.querySelector('[data-head-title]'), { yPercent: 110, rotate: 2, duration: 1.1, ease: 'expo.out' }, 0.08);
     });
 
+    // Retrato do "Sobre mim": entra com uma máscara a abrir e tem uma paralaxe suave.
+    const portrait = document.querySelector('[data-portrait]');
+    if (portrait) {
+      gsap.from(portrait, { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: portrait, start: 'top 80%' } });
+      gsap.fromTo('[data-portrait-img]', { scale: 1.16, yPercent: -3 }, { scale: 1.02, yPercent: 3, ease: 'none', scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: true } });
+    }
+
     gsap.utils.toArray('[data-words]').forEach((block) => {
       gsap.from(block.querySelectorAll('[data-word]'), { yPercent: 105, stagger: 0.04, ease: 'power3.out', duration: 0.9, scrollTrigger: { trigger: block, start: 'top 75%' } });
     });
