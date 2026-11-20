@@ -1,0 +1,29 @@
+# Dependências e build
+node_modules
+dist
+*.log
+
+# Documentação do código (fica só local)
+docs/
+README.md
+CLAUDE.md
+
+# Config local do Claude / editor
+.claude/
+.vscode/
+.idea/
+
+# Segredos e dados pessoais
+.env
+.env.*
+*.pem
+*.key
+cv*.json
+cv*.pdf
+perfil*.md
+*.docx
+
+# Vercel / SO
+.vercel
+.DS_Store
+Thumbs.db
