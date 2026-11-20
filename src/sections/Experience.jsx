@@ -1,45 +1,50 @@
-import { Card } from '@heroui/react';
 import useLanguage from '../hooks/useLanguage';
 import { experience } from '../data/experience';
 import { ui } from '../data/ui';
-import Section from '../components/Section';
+import SectionHeader from '../components/SectionHeader';
 import TechChips from '../components/TechChips';
 
 export default function Experience() {
   const { lang } = useLanguage();
-  const t = ui[lang].sections.experience;
+  const t = ui[lang];
 
   return (
-    <Section
+    <section
       id="experience"
-      eyebrow={t.eyebrow}
-      title={t.title}
+      aria-labelledby="experience-title"
+      className="relative px-5 py-[14vh] sm:px-8"
     >
-      <ol className="flex flex-col gap-4">
+      <SectionHeader
+        id="experience-title"
+        eyebrow={t.sections.experience.eyebrow}
+        title={t.sections.experience.title}
+        className="mb-[6vh]"
+      />
+      <ul>
         {experience.map((job) => {
           const content = job[lang];
           return (
-            <li key={job.id}>
-              <Card className="border border-border border-l-4 border-l-accent">
-                <Card.Header className="flex flex-col gap-1">
-                  <Card.Title className="text-lg font-semibold sm:text-xl">{content.role}</Card.Title>
-                  <p className="font-medium">{job.company}</p>
-                  <p className="text-sm text-muted">
-                    {content.period} · {content.place}
-                  </p>
-                </Card.Header>
-                <Card.Content className="flex flex-col gap-4">
-                  <p className="max-w-3xl leading-relaxed text-muted">{content.summary}</p>
-                  <TechChips
-                    items={job.tech}
-                    label={t.eyebrow}
-                  />
-                </Card.Content>
-              </Card>
+            <li
+              key={job.id}
+              data-reveal
+              className="glass grid grid-cols-1 gap-6 border border-border p-6 sm:p-8 lg:grid-cols-[1fr_1.2fr]"
+            >
+              <div>
+                <p className="label">{content.period} · {content.place}</p>
+                <h3 className="mt-3 font-display text-[clamp(22px,3vw,40px)] font-extrabold leading-tight tracking-[-0.02em]">{job.company}</h3>
+                <p className="mt-2 text-muted">{content.role}</p>
+              </div>
+              <div className="flex flex-col gap-5">
+                <p className="m-0 text-[#e2d0cb]">{content.summary}</p>
+                <TechChips
+                  items={job.tech}
+                  label={t.techLabel}
+                />
+              </div>
             </li>
           );
         })}
-      </ol>
-    </Section>
+      </ul>
+    </section>
   );
 }

@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Button, Card, Chip, buttonVariants } from '@heroui/react';
+import { Button } from '@heroui/react';
 import MailIcon from './icons/MailIcon';
 import TechChips from './TechChips';
 
@@ -10,14 +10,15 @@ function buildGmailLink(to, subject, body) {
   return `https://mail.google.com/mail/?${params.toString()}`;
 }
 
-export default function ProjectCard({ project, lang, labels, email }) {
+export default function ProjectCard({ project, index, total, lang, labels, email, className = '' }) {
   const content = project[lang];
   const request = labels.request;
   const [isOpen, setIsOpen] = useState(false);
   const detailsId = useId();
+  const number = `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
 
   return (
-    <Card className="h-full overflow-hidden border border-border">
+    <article className={`glass relative flex flex-col gap-4 border border-border p-6 sm:p-7 ${className}`}>
       {project.image && (
         <img
           src={project.image}
@@ -25,76 +26,64 @@ export default function ProjectCard({ project, lang, labels, email }) {
           loading="lazy"
           width="640"
           height="360"
-          className="-mx-4 -mt-4 aspect-video w-[calc(100%+2rem)] max-w-none object-cover"
+          className="aspect-video w-full object-cover"
         />
       )}
-      <Card.Header className="flex flex-col items-start gap-2">
-        <Card.Title className="text-lg font-semibold">{content.name}</Card.Title>
-        {content.context && (
-          <p className="text-sm text-muted">{content.context}</p>
-        )}
-        {content.status && (
-          <Chip
+      <div className="flex justify-between gap-3">
+        <span className="label">{number}</span>
+        <span className="label text-right">{content.status ?? content.context}</span>
+      </div>
+
+      <h3 className="font-display text-[clamp(22px,3vw,40px)] font-extrabold leading-tight tracking-[-0.02em]">{content.name}</h3>
+      <p className="m-0 text-[#e2d0cb]">{content.description}</p>
+
+      {content.details && (
+        <div className="flex flex-col gap-2">
+          <Button
+            variant="ghost"
             size="sm"
-            variant="soft"
-            color="accent"
+            onPress={() => setIsOpen((current) => !current)}
+            aria-expanded={isOpen}
+            aria-controls={detailsId}
+            className="label min-h-11 self-start px-0 !text-foreground underline decoration-ember decoration-1 underline-offset-4"
           >
-            {content.status}
-          </Chip>
-        )}
-      </Card.Header>
-      <Card.Content className="flex flex-1 flex-col gap-4">
-        <Card.Description className="leading-relaxed text-muted">{content.description}</Card.Description>
+            {isOpen ? labels.detailsHide : labels.detailsShow}
+            <span className="sr-only">: {content.name}</span>
+          </Button>
+          <AnimatePresence initial={false}>
+            {isOpen && (
+              <motion.ul
+                id={detailsId}
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                className="flex list-disc flex-col gap-2 overflow-hidden pl-5 text-sm leading-relaxed text-muted marker:text-ember"
+              >
+                {content.details.map((detail) => (
+                  <li key={detail}>{detail}</li>
+                ))}
+              </motion.ul>
+            )}
+          </AnimatePresence>
+        </div>
+      )}
 
-        {content.details && (
-          <div className="flex flex-col gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onPress={() => setIsOpen((current) => !current)}
-              aria-expanded={isOpen}
-              aria-controls={detailsId}
-              className="min-h-11 self-start px-2 font-medium text-foreground underline decoration-accent decoration-2 underline-offset-4"
-            >
-              {isOpen ? labels.detailsHide : labels.detailsShow}
-              <span className="sr-only">: {content.name}</span>
-            </Button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.ul
-                  id={detailsId}
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.25, ease: 'easeOut' }}
-                  className="flex list-disc flex-col gap-2 overflow-hidden pl-5 text-sm leading-relaxed text-muted marker:text-accent"
-                >
-                  {content.details.map((detail) => (
-                    <li key={detail}>{detail}</li>
-                  ))}
-                </motion.ul>
-              )}
-            </AnimatePresence>
-          </div>
-        )}
+      <TechChips
+        items={project.tech}
+        label={labels.tech}
+      />
 
-        <TechChips
-          items={project.tech}
-          label={labels.tech}
-        />
-      </Card.Content>
-      <Card.Footer>
-        <a
-          href={buildGmailLink(email, request.subject(content.name), request.body(content.name))}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={buttonVariants({ variant: 'outline', size: 'md', className: 'min-h-11 w-full justify-center gap-2' })}
-        >
-          <MailIcon className="size-4" />
-          {request.label}
-          <span className="sr-only">: {content.name} ({request.hint})</span>
-        </a>
-      </Card.Footer>
-    </Card>
+      <a
+        href={buildGmailLink(email, request.subject(content.name), request.body(content.name))}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-11 items-end gap-2 self-start border-b border-ember pb-0.5 font-semibold text-foreground"
+      >
+        <MailIcon className="size-4" />
+        {request.label} ↗
+        <span className="sr-only">: {content.name} ({request.hint})</span>
+      </a>
+    </article>
   );
 }
