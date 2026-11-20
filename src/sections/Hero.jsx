@@ -66,7 +66,7 @@ export default function Hero() {
 
         <h1
           aria-label={profile.name}
-          className="font-display text-[clamp(48px,14.5vw,230px)] font-extrabold leading-[0.9] tracking-[-0.035em]"
+          className="font-display text-[clamp(44px,13.5vw,230px)] font-extrabold leading-[0.9] tracking-[-0.035em]"
         >
           <span aria-hidden="true">
             <SplitLine text={first} />

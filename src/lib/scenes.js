@@ -82,6 +82,13 @@ export function setupScenes() {
 
     ScrollTrigger.create({ trigger: '#about', start: 'top bottom', end: 'bottom top', onUpdate: follow('about') });
 
+    // Transição de entrada de cada secção: o rótulo desliza e o título sobe de trás de uma máscara.
+    gsap.utils.toArray('[data-section-head]').forEach((head) => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 82%' } });
+      tl.from(head.querySelector('[data-head-label]'), { x: -24, opacity: 0, duration: 0.7, ease: 'power3.out' })
+        .from(head.querySelector('[data-head-title]'), { yPercent: 110, rotate: 2, duration: 1.1, ease: 'expo.out' }, 0.08);
+    });
+
     gsap.utils.toArray('[data-words]').forEach((block) => {
       gsap.from(block.querySelectorAll('[data-word]'), { yPercent: 105, stagger: 0.04, ease: 'power3.out', duration: 0.9, scrollTrigger: { trigger: block, start: 'top 75%' } });
     });

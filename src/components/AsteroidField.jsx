@@ -60,7 +60,8 @@ export default function AsteroidField({ lang, t }) {
       const col = i % cols;
       const row = Math.floor(i / cols);
       const jitter = (n) => (((i * 7919 + n * 104729) % 1000) / 1000 - 0.5);
-      const size = (34 + item.uses.length * 9) * k;
+      // Nunca abaixo de 44 px: é a área mínima confortável para tocar com o dedo.
+      const size = Math.max(44, (34 + item.uses.length * 9) * k);
       return {
         x: ((col + 0.5 + jitter(1) * 0.5) / cols) * w,
         y: ((row + 0.5 + jitter(2) * 0.45) / rows) * h,
@@ -252,7 +253,7 @@ export default function AsteroidField({ lang, t }) {
                       />
                     ))}
                   </svg>
-                  <span className="label mt-1 whitespace-nowrap !text-[10px] !text-foreground/85 group-hover:!text-flare sm:!text-[11px]">
+                  <span className="label mt-1 w-[92px] text-center !leading-tight !text-[10px] !text-foreground/85 group-hover:!text-flare sm:w-[120px] sm:!text-[11px]">
                     {item.name}
                   </span>
                 </button>

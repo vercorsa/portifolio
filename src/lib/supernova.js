@@ -76,7 +76,8 @@ export function startSupernova(canvas, { reducedMotion = false } = {}) {
 
   // Renderiza a ~55% da resolução: o shader é pesado e o resultado é desfocado de qualquer forma.
   const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2) * 0.55;
+    // No telemóvel ainda menos resolução: poupa bateria e mantém os 60 fps.
+    const dpr = Math.min(window.devicePixelRatio || 1, 2) * (window.innerWidth < 768 ? 0.38 : 0.55);
     canvas.width = Math.round(canvas.clientWidth * dpr);
     canvas.height = Math.round(canvas.clientHeight * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);

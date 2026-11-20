@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion';
 import useLanguage from './hooks/useLanguage';
 import { ui } from './data/ui';
 import { refreshScenes, setupScenes } from './lib/scenes';
+import { startSmoothScroll } from './lib/smoothScroll';
 import SupernovaCanvas from './components/SupernovaCanvas';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
@@ -16,7 +17,8 @@ import Contact from './sections/Contact';
 export default function App() {
   const { lang } = useLanguage();
 
-  // Liga as cenas de scroll uma vez; desfaz tudo ao desmontar.
+  // Scroll suave (Lenis) e cenas de scroll; desfaz tudo ao desmontar.
+  useEffect(() => startSmoothScroll(), []);
   useEffect(() => setupScenes(), []);
 
   // Ao mudar de língua os textos mudam de tamanho: recalcula as posições das cenas.
