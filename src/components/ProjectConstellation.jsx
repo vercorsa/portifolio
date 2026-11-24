@@ -186,8 +186,22 @@ export default function ProjectConstellation({ projects, lang, labels, email }) 
     });
 
     let wheelAcc = 0;
+    // Uma área com scroll próprio (o cartão do projeto) rola primeiro; só no fim/início
+    // é que a roda volta a mudar de estrela.
+    const canScrollInside = (target, deltaY) => {
+      const box = target.closest?.('[data-own-scroll]');
+      if (!box || box.scrollHeight <= box.clientHeight + 1) return false;
+      if (deltaY > 0) return box.scrollTop + box.clientHeight < box.scrollHeight - 1;
+      if (deltaY < 0) return box.scrollTop > 0;
+      return false;
+    };
     const onWheel = (event) => {
       if (!st.locked) return;
+      if (canScrollInside(event.target, event.deltaY)) {
+        wheelAcc = 0;
+        st.last = performance.now();
+        return;
+      }
       event.preventDefault();
       const now = performance.now();
       wheelAcc += Math.abs(event.deltaY) > Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
@@ -278,6 +292,11 @@ export default function ProjectConstellation({ projects, lang, labels, email }) 
     // As competências podem pedir para ir a um projeto (evento 'goto-project' com o índice).
     const onGoto = (event) => {
       const index = event.detail;
+      // Já dentro da constelação (scroll bloqueado): basta mudar de estrela.
+      if (st.locked) {
+        goTo(index);
+        return;
+      }
       st.releasing = true;
       scrollToTarget(section, {
         onComplete: () => {

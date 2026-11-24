@@ -17,6 +17,9 @@ export default function Projects() {
     imageAlt: t.projectImageAlt,
     tech: t.techLabel,
     constellation: t.projectsConstellation,
+    videoLabel: t.projectVideo,
+    visitSite: t.projectVisit,
+    newTab: t.newTab,
     prev: t.projectsPrev,
     next: t.projectsNext,
   };
