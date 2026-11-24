@@ -19,6 +19,18 @@ export default function ProjectCard({ project, index, total, lang, labels, email
 
   return (
     <article className={`glass relative flex flex-col gap-4 border border-border p-6 sm:p-7 ${className}`}>
+      {project.video && (
+        // key = língua: ao mudar PT/EN o vídeo troca pela versão certa.
+        <video
+          key={project.video[lang]}
+          src={project.video[lang]}
+          controls
+          playsInline
+          preload="metadata"
+          aria-label={`${labels.videoLabel}: ${content.name}`}
+          className="aspect-video w-full shrink-0 border border-border bg-black object-contain"
+        />
+      )}
       {project.image && (
         <img
           src={project.image}
@@ -74,16 +86,29 @@ export default function ProjectCard({ project, index, total, lang, labels, email
         label={labels.tech}
       />
 
-      <a
-        href={buildGmailLink(email, request.subject(content.name), request.body(content.name))}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex min-h-11 items-end gap-2 self-start border-b border-ember pb-0.5 font-semibold text-foreground"
-      >
-        <MailIcon className="size-4" />
-        {request.label} ↗
-        <span className="sr-only">: {content.name} ({request.hint})</span>
-      </a>
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
+        {project.url && (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-5 font-semibold text-background transition-colors hover:bg-flare"
+          >
+            {labels.visitSite} ↗
+            <span className="sr-only">: {content.name} ({labels.newTab})</span>
+          </a>
+        )}
+        <a
+          href={buildGmailLink(email, request.subject(content.name), request.body(content.name))}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-end gap-2 border-b border-ember pb-0.5 font-semibold text-foreground"
+        >
+          <MailIcon className="size-4" />
+          {request.label} ↗
+          <span className="sr-only">: {content.name} ({request.hint})</span>
+        </a>
+      </div>
     </article>
   );
 }

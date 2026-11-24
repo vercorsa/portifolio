@@ -3,7 +3,27 @@
 // image: caminho opcional para uma captura em public/, ex.: '/projetos/eventos.png'.
 // details: lista opcional com o "sobre" mais detalhado (aparece em "Ver detalhes").
 // Sem links de repositório: quem quiser o código pede-o por email (botão em cada cartão).
+// video: { pt, en } opcional — vídeo de apresentação na língua do site.
+// url: opcional — link para o site publicado (botão "Ver site").
 export const projects = [
+  {
+    // Estágio na 360: sem link, sem estado do produto e sem pormenores internos (regras 18 e 20 do perfil.md).
+    // O vídeo de apresentação foi fornecido pelo João (PT e EN).
+    id: '360-knowledge',
+    tech: ['React', 'Vite', 'HeroUI', 'Tailwind CSS', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'RAG (xAI)', 'Playwright'],
+    image: null,
+    video: { pt: '/videos/360-knowledge-pt.mp4', en: '/videos/360-knowledge-en.mp4' },
+    pt: {
+      name: '360 Knowledge Assistant',
+      context: 'Estágio na 360 Comunicação Integrada',
+      description: 'Assistente de conhecimento com IA que responde com base nos documentos da empresa, desenvolvido durante o estágio curricular na 360 Comunicação Integrada.',
+    },
+    en: {
+      name: '360 Knowledge Assistant',
+      context: 'Internship at 360 Comunicação Integrada',
+      description: 'AI knowledge assistant that answers from the company’s own documents, built during my curricular internship at 360 Comunicação Integrada.',
+    },
+  },
   {
     // É o mesmo projeto que o "Projeto do 2.º semestre" (confirmado no README do repositório).
     id: 'eventos',
@@ -52,6 +72,8 @@ export const projects = [
     tech: ['React', 'TypeScript', 'Firebase', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'Figma'],
     // TODO: captura de ecrã. Detalhes só quando houver código para consultar.
     image: null,
+    // Site de demonstração na Cloudflare Pages (o próprio site avisa que não é um serviço real).
+    url: 'https://petcare-4q1.pages.dev',
     pt: {
       name: 'PetCare — adoção de animais',
       status: 'Em desenvolvimento',

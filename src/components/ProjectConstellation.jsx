@@ -278,6 +278,11 @@ export default function ProjectConstellation({ projects, lang, labels, email }) 
     // As competências podem pedir para ir a um projeto (evento 'goto-project' com o índice).
     const onGoto = (event) => {
       const index = event.detail;
+      // Já dentro da constelação (scroll bloqueado): basta mudar de estrela.
+      if (st.locked) {
+        goTo(index);
+        return;
+      }
       st.releasing = true;
       scrollToTarget(section, {
         onComplete: () => {
