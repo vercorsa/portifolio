@@ -18,7 +18,12 @@ export default function ProjectCard({ project, index, total, lang, labels, email
   const number = `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
 
   return (
-    <article className={`glass relative flex flex-col gap-4 border border-border p-6 sm:p-7 ${className}`}>
+    // data-own-scroll / data-lenis-prevent: o cartão tem scroll próprio (a roda e o dedo rolam o cartão, não a página).
+    <article
+      data-own-scroll
+      data-lenis-prevent
+      className={`glass relative flex flex-col gap-4 border border-border p-6 sm:p-7 ${className}`}
+    >
       {project.video && (
         // key = língua: ao mudar PT/EN o vídeo troca pela versão certa.
         <video

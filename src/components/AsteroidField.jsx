@@ -307,13 +307,14 @@ export default function AsteroidField({ lang, t }) {
         {current && (
           <motion.div
             id="asteroid-panel"
+            data-lenis-prevent
             role="region"
             aria-labelledby="asteroid-title"
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 30 }}
             transition={{ duration: 0.35, ease: 'easeOut', delay: 0.15 }}
-            className="glass absolute inset-x-4 bottom-4 z-10 max-h-[52%] overflow-y-auto border border-border p-6 md:inset-x-auto md:bottom-auto md:right-8 md:top-1/2 md:max-h-[80%] md:w-[min(40vw,400px)] md:-translate-y-1/2"
+            className="glass absolute inset-x-4 bottom-4 z-10 max-h-[52%] overflow-y-auto border border-border p-6 md:inset-x-auto md:bottom-auto md:right-8 md:top-1/2 md:max-h-[80%] overscroll-contain md:w-[min(40vw,400px)] md:-translate-y-1/2"
           >
             <div className="flex items-start justify-between gap-4">
               <span className="label">{current.group}</span>
