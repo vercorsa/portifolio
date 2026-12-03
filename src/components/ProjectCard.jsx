@@ -25,10 +25,10 @@ export default function ProjectCard({ project, index, total, lang, labels, email
       className={`glass relative flex flex-col gap-4 border border-border p-6 sm:p-7 ${className}`}
     >
       {project.video && (
-        // key = língua: ao mudar PT/EN o vídeo troca pela versão certa.
+        // key = língua: ao mudar PT/EN o vídeo troca pela versão certa (sem versão EN, usa a PT).
         <video
-          key={project.video[lang]}
-          src={project.video[lang]}
+          key={project.video[lang] ?? project.video.pt}
+          src={project.video[lang] ?? project.video.pt}
           controls
           playsInline
           preload="metadata"
