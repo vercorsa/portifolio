@@ -27,3 +27,6 @@ perfil*.md
 .vercel
 .DS_Store
 Thumbs.db
+
+# Projeto PetCare (repositório próprio, com .env) guardado dentro desta pasta: nunca entra neste Git
+adocaoAnimais/

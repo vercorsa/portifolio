@@ -74,6 +74,9 @@ export const projects = [
     image: null,
     // Site de demonstração na Cloudflare Pages (o próprio site avisa que não é um serviço real).
     url: 'https://petcare-4q1.pages.dev',
+    // Vídeo de apresentação (720p, sem som). TODO: versão em inglês (`en`) quando o João a enviar;
+    // até lá, o site em inglês mostra a versão portuguesa.
+    video: { pt: '/videos/petcare-pt.mp4' },
     pt: {
       name: 'PetCare — adoção de animais',
       status: 'Em desenvolvimento',
